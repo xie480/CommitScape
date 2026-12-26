@@ -1,0 +1,41 @@
+name: Verify Crystal Matrix
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Render the current checkout
+        uses: ./
+        with:
+          GITHUB_USER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITEE_USER: ${{ vars.GITEE_USER }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITCODE_USER: ${{ vars.GITCODE_USER }}
+          GITCODE_TOKEN: ${{ secrets.GITCODE_TOKEN }}
+          WINDOW_DAYS: "365"
+          outputs: |
+            /github/workspace/dist/crystal.gif?theme=crystal-matrix
+            /github/workspace/dist/classic.svg
+      - name: Check the GIF header, dimensions and classic SVG
+        run: |
+          node <<'JS'
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const gif = fs.readFileSync("dist/crystal.gif");
+          assert.equal(gif.toString("ascii", 0, 6), "GIF89a");
+          assert.equal(gif.readUInt16LE(6), 1254);
+          assert.equal(gif.readUInt16LE(8), 413);
+          assert.equal(gif.at(-1), 59);
+          assert.match(fs.readFileSync("dist/classic.svg", "utf8"), /<svg\b/);
+          console.log("Crystal Matrix GIF bytes", gif.length);
+          JS

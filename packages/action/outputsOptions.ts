@@ -77,7 +77,15 @@ export const parseEntry = (entry: string) => {
   if (sp.has("dark_color_snake") && drawOptions.dark)
     drawOptions.dark.colorSnake = sp.get("color_snake")!;
 
+  // 主题按输出选择，同一次运行可以同时保留经典图和矿脉动画。
+  const theme = sp.get("theme");
+  if (theme !== null && theme !== "crystal-matrix" && theme !== "classic")
+    throw new Error(`Unknown snake theme: ${theme}`);
+  if (theme === "crystal-matrix" && format !== "gif")
+    throw new Error("crystal-matrix requires a .gif output");
+
   return {
+    ...(theme === "crystal-matrix" && { theme: "crystal-matrix" as const }),
     filename,
     format: format as "svg" | "gif",
     drawOptions,

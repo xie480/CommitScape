@@ -15,7 +15,7 @@ The GitHub Docker Action builds its container from the fork's root `Dockerfile`,
 | `WINDOW_DAYS`   | No       | `365`   | Rolling UTC window, from 1 to 366 days                                           |
 | `outputs`       | Yes      | —       | Newline-separated SVG/GIF output paths                                           |
 
-The heatmap and totals count commits from all enabled platforms. GIF frames display the rolling-window total and how many commits the snake has eaten. A GitHub Profile README can display the generated static image, but visitors cannot switch its year interactively. See the repository root README for a complete profile workflow.
+The heatmap and totals count commits from all enabled platforms. The classic GIF displays the rolling-window total and how many commits the snake has eaten. Set an output to `dist/snake.gif?theme=crystal-matrix` for a 1254 × 413 crystal animation with a fixed total. See the root README for the complete profile workflow.
 
 ## Build
 

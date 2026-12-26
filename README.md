@@ -1,6 +1,6 @@
 # Multi-Source Git Contribution Snake
 
-Generate a snake animation from the **last 365 UTC days of commit activity** on GitHub, Gitee, and GitCode. The GIF displays the merged commit total and updates the number of commits eaten as the snake clears each active day.
+Generate a snake animation from the **last 365 UTC days of commit activity** on GitHub, Gitee, and GitCode. The classic GIF displays the merged commit total and updates the number of commits eaten as the snake clears each active day.
 
 The action creates static files, so it works in a GitHub Profile README without a hosted image service. Schedule the workflow to refresh the image and commit it to your profile repository.
 
@@ -50,6 +50,21 @@ jobs:
           git commit -m "chore: update contribution snake"
           git push
 ```
+
+### Crystal Matrix
+
+The manual [Verify Crystal Matrix workflow](.github/workflows/crystal-matrix.yml) runs the local Docker Action on Ubuntu and checks both the GIF and a classic SVG. It has read-only repository permissions and does not publish files.
+
+To use the crystal theme with the scheduled workflow above, replace its `outputs` block with the following. Keep the same file path in the commit step and profile README. Use a fork revision containing this renderer in the workflow's `uses` line.
+
+```yaml
+outputs: |
+  /github/workspace/dist/multisource-snake.gif?theme=crystal-matrix
+```
+
+Each output selects its own theme. Omit `theme` or use `theme=classic` for the original SVG and GIF. Crystal Matrix requires GIF and uses fixed materials independent of the classic palette and color options.
+
+The 1254 × 413 animation shows the merged UTC commit total. Each column represents a week, with Sunday at the back. Active days rise above the stone base according to their log-scaled count relative to the busiest day. The snake follows the same route as the classic theme, leaving a longer illuminated trail. Crystals return as the snake heads home. The CPU renderer needs no image service, GPU, or system fonts.
 
 ### Configure repository secrets and variables
 

@@ -23,6 +23,7 @@ export const generateContributionSnake = async (
   gitcodeUserName: string,
   outputs: ({
     format: "svg" | "gif";
+    theme?: "crystal-matrix";
     drawOptions: DrawOptions;
     animationOptions: AnimationOptions;
   } | null)[],
@@ -82,6 +83,7 @@ export const generateContributionSnake = async (
 
   console.log("📡 computing best route");
   const chain = getBestRoute(grid, snake)!;
+  const returnStart = chain.length;
   chain.push(...getPathToPose(chain.slice(-1)[0], snake)!);
 
   return Promise.all(
@@ -96,6 +98,15 @@ export const generateContributionSnake = async (
         }
         case "gif": {
           console.log(`📹 creating gif (outputs[${i}])`);
+          if (out.theme === "crystal-matrix") {
+            const { createCrystalGif } = await import("@snk/gif-creator/crystal");
+            return createCrystalGif(
+              cells,
+              chain,
+              returnStart,
+              animationOptions.frameDuration
+            );
+          }
           const { createGif } = await import("@snk/gif-creator");
           return await createGif(
             grid,

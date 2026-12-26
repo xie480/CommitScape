@@ -37,6 +37,7 @@ inputs:
 
        supported query string options:
 
+      - theme:        classic (default) or crystal-matrix (GIF only, fixed materials)
       - palette:      A preset of color, one of [github, github-dark, github-light]
       - color_snake:  Color of the snake
       - color_dots:   Coma separated list of dots color. 
@@ -45,5 +46,6 @@ inputs:
       example:
         outputs: |
           dark.svg?palette=github-dark&color_snake=blue
+          crystal.gif?theme=crystal-matrix
           light.svg?color_snake=#7845ab
           ocean.gif?color_snake=orange&color_dots=#bfd6f6,#8dbdff,#64a1f4,#4b91f1,#3c7dd9
