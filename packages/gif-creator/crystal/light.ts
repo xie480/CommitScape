@@ -51,9 +51,10 @@ export function glow(
         f * f * intensity * (reflection ? 0.88 + noise(x, y) * 0.24 : 1);
       if (reflection) {
         const base = palette[pixels[i] * 3 + 1];
-        if (strength > 0.085)
+        // 反射边缘保留地面原色，抖动阈值消除索引色的硬轮廓。
+        if (strength > noise(y, x) * 0.075)
           pixels[i] = (emerald ? bounce : warm)(
-            (base + strength * 94) / (emerald ? 174 : 128)
+            (base + strength * 103) / (emerald ? 184 : 161)
           );
         continue;
       }
@@ -66,19 +67,20 @@ export function glow(
 /** 在蛇头中心绘制带切角的象牙金方块，按运动方向在朝前的面上绘制双眼。 */
 export function segment(pixels: Uint8Array, p: Point, direction?: Point) {
   const size = direction ? 17 : 10;
-  for (let y = -size; y <= size; y++) {
+  const height = direction ? size : 13;
+  for (let y = -height; y <= height; y++) {
     for (let x = -size; x <= size; x++) {
       const bevel = direction
         ? Math.round(Math.abs(x) * 0.4)
         : Math.abs(x) === size
         ? 2
         : 0;
-      if (Math.abs(y) > size - bevel) continue;
+      if (Math.abs(y) > height - bevel) continue;
       const top = y < (direction ? 3 - bevel : 5);
-      const edge = Math.abs(x) === size || Math.abs(y) === size - bevel;
+      const edge = Math.abs(x) === size || Math.abs(y) === height - bevel;
       const light = top
         ? 0.98 - (0.049 * (y + size)) / size
-        : 0.84 - (0.18 * y) / size + (0.1 * x) / size;
+        : 0.87 - (0.21 * y) / height + ((direction ? 0.1 : 0.045) * x) / size;
       pixels[(p.y + y) * WIDTH + p.x + x] = gold(light - (edge ? 0.1 : 0));
     }
   }

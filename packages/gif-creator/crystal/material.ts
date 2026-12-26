@@ -20,8 +20,8 @@ function ramp(size: number, ...colors: number[]) {
     start + Math.round(Math.max(0, Math.min(1, value)) * (size - 1));
 }
 export const slate = ramp(30, 0x030304, 0x151517, 0x34343c, 0x686e78, 0xffffff);
-export const bounce = ramp(24, 0x050605, 0x27311c, 0x5e7829, 0xbedf43);
-export const warm = ramp(30, 0x060506, 0x2a231f, 0x765526, 0xd49841);
+export const bounce = ramp(24, 0x030304, 0x30342a, 0x667e2e, 0xc8ef58);
+export const warm = ramp(30, 0x030304, 0x302b26, 0x825923, 0xe6a849);
 const basalt = ramp(15, 0x030303, 0x161311, 0x332b25, 0x564940);
 export const gold = ramp(
   36,
@@ -85,12 +85,12 @@ export function floor() {
       const rough = grain + texture + 0.28 * (cloud(x / 21, y / 24) - 0.5);
       const light =
         (0.5 + 0.5 * Math.sin(x / 47 + cloud(x / 40, y / 64)) ** 2) *
-        Math.max(0, (y - 342) / 71) ** 0.6;
+        Math.max(0, (y - 349) / 64) ** 0.48;
       pixels[y * WIDTH + x] = slate(
         0.17 +
           rough * 0.035 -
           0.07 * Math.hypot((x - 627) / 627, (y - 100) / 250) -
-          0.11 * Math.exp(-((y - 347) ** 2) / 480) +
+          0.15 * Math.exp(-((y - 347) ** 2) / 320) +
           light * (0.48 + rough * 0.105)
       );
     }
@@ -112,7 +112,7 @@ export function tile(
   const left = Math.round(p.x - p.width / 2) + 1;
   const width = Math.round(p.width) - 2;
   const top = p.y - 9 - rise + Math.round(noise(p.x, p.y) * 4) - 2;
-  const depth = 18;
+  const depth = Math.round(16 + (p.y - 108) / 48);
   const height = 47 + rise;
   const pixels = new Uint8Array(width * height);
   for (let y = 0; y < height; y++) {
@@ -133,31 +133,32 @@ export function tile(
       if (!count) {
         color = face
           ? slate(
-              0.59 +
+              0.58 +
+                0.045 * Math.sin(a / 21 + b / 8) +
                 grain * 0.13 +
                 (y === 0 ? 0.09 : 0) -
                 (rim ? 0.08 : 0) -
                 u * 0.05
             )
           : basalt(
-              0.47 -
+              0.51 -
                 0.19 * v +
                 grain * 0.21 -
                 (rim ? 0.23 : side ? 0.105 : 0) -
-                (y === depth ? 0.24 : 0)
+                0.24 * Math.exp(-(y - depth) / 4)
             );
       } else {
         // 晶体内两条斜向断面叠加漫反射和窄亮边，底部吸光更强。
         const fracture = Math.abs(u - 0.7 * v - 0.23 + vein * 0.4);
         const caustic = fracture < 0.045 ? 0.09 : fracture < 0.27 ? 0.038 : 0;
         const light = face
-          ? 0.56 + power * 0.21 + 0.065 * Math.sin(y / 2 + u * 3) + 0.06 * u
+          ? 0.56 + power * 0.19 + 0.065 * Math.sin(y / 2 + u * 3) + 0.06 * u
           : 0.34 +
             power ** 2 * 0.25 -
             v * 0.31 +
             0.052 * Math.sin(u * 9 + vein * 2) -
             0.095 * Math.exp(-v * 10);
-        const edge = y === 0 || y === depth - 1 ? 0.152 : rim ? 0.085 : 0;
+        const edge = y === 0 || y === depth - 1 ? 0.13 : rim ? 0.085 : 0;
         color = tone(
           light -
             (side && !face ? 0.076 : 0) +

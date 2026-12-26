@@ -51,9 +51,9 @@ export function* renderFrames(
           terrain,
           point.x,
           386,
-          37,
-          62,
-          crystal.power ** 2 * (c.y - 3) * 0.26,
+          32,
+          43,
+          crystal.power ** 2.5 * (c.y - 3) * 0.39,
           true,
           true
         );
@@ -61,7 +61,11 @@ export function* renderFrames(
     for (const { active, stone, crystal } of board) {
       const t = active ? crystal : stone;
       for (let y = 0; y < t.height; y++) {
-        let i = (t.top + y) * WIDTH + t.left;
+        // 柱体边缘随深度向消失点轻微倾斜。
+        const skew = Math.round(
+          ((t.left - WIDTH / 2) * (y - t.height / 2)) / 14500
+        );
+        let i = (t.top + y) * WIDTH + t.left + skew;
         for (let x = 0; x < t.width; x++, i++) {
           const pixel = t.pixels[y * t.width + x];
           if (pixel) terrain[i] = pixel;
