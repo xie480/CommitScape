@@ -1,6 +1,10 @@
 # Multi-Source Git Contribution Snake
 
-Generate a snake animation from the **last 365 UTC days of commit activity** on GitHub, Gitee, and GitCode. The classic GIF displays the merged commit total and updates the number of commits eaten as the snake clears each active day.
+Generate a snake animation from GitHub, Gitee, and GitCode commits over a rolling UTC window (365 days by default). Both GIF themes show the window length, total commits and how many commits the snake has eaten.
+
+![Crystal Matrix animation showing 356 days of GitHub commits for xie480](assets/crystal-matrix.gif)
+
+This preview uses 356 days of GitHub data from xie480. Set `WINDOW_DAYS: "356"` and append `?theme=crystal-matrix` to your GIF path for the same layout.
 
 The action creates static files, so it works in a GitHub Profile README without a hosted image service. Schedule the workflow to refresh the image and commit it to your profile repository.
 
@@ -26,7 +30,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Generate the last 365 days
-        uses: YOUR_FORK_OWNER/MultiSourceSnake@v1
+        uses: xie480/MultiSourceSnake@main
         with:
           GITHUB_USER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -53,7 +57,7 @@ jobs:
 
 ### Crystal Matrix
 
-The manual [Verify Crystal Matrix workflow](.github/workflows/crystal-matrix.yml) runs the local Docker Action on Ubuntu and checks both the GIF and a classic SVG. It has read-only repository permissions and does not publish files.
+The manual [Verify Crystal Matrix workflow](.github/workflows/crystal-matrix.yml) accepts a window of 1–366 days and checks the local Docker Action's GIF and classic SVG on Ubuntu. It has read-only repository permissions and does not publish files.
 
 To use the crystal theme with the scheduled workflow above, replace its `outputs` block with the following. Keep the same file path in the commit step and profile README. Use a fork revision containing this renderer in the workflow's `uses` line.
 
@@ -64,7 +68,7 @@ outputs: |
 
 Each output selects its own theme. Omit `theme` or use `theme=classic` for the original SVG and GIF. Crystal Matrix requires GIF and uses fixed materials independent of the classic palette and color options.
 
-The 1254 × 413 animation shows the merged UTC commit total. Each column represents a week, with Sunday at the back. Active days rise above the stone base according to their log-scaled count relative to the busiest day. The snake follows the same route as the classic theme, leaving a longer illuminated trail. Crystals return as the snake heads home. The CPU renderer needs no image service, GPU, or system fonts.
+The 1254 × 413 animation counts each day's commits on the first visit. The eaten count stays at the total during the return trip and resets at the start of the next loop. Each column represents a week, with Sunday at the back. Active days rise above the stone base according to their log-scaled count relative to the busiest day. The snake follows the same route as the classic theme, leaving a longer illuminated trail. Crystals return as the snake heads home. The CPU renderer needs no image service, GPU, or system fonts.
 
 ### Configure repository secrets and variables
 
@@ -103,17 +107,11 @@ Do not create a secret named `GITHUB_TOKEN`: GitHub Actions provides `${{ secret
 
 ### Add and run the workflow
 
-In the profile repository, create `.github/workflows/contribution-snake.yml` from **Code → Add file → Create new file**. If `.github/workflows` already exists, enter the full path in the filename field. Paste the workflow above and replace `YOUR_FORK_OWNER` with the owner of your action fork. Commit the new file to the profile repository’s default branch so GitHub can register the workflow.
+In the profile repository, create `.github/workflows/contribution-snake.yml` from **Code → Add file → Create new file**. If `.github/workflows` already exists, enter the full path in the filename field. Paste the workflow above. If you maintain another fork, update the owner and branch in the `uses` line. Commit the new file to the profile repository’s default branch so GitHub can register the workflow.
 
 For a first run, open the repository’s **Actions** tab, select **Update multi-source contribution snake**, choose **Run workflow**, and start it on the branch containing the workflow file. The workflow has `workflow_dispatch` enabled for this manual run and `schedule` enabled for its daily refresh. On success, the action writes `dist/multisource-snake.gif` and the final step commits it to the profile repository.
 
-The workflow example uses `@v1`, which requires a `v1` tag to have been published in your action fork. Until then, use an existing branch as the action ref. For this repository’s current GitCode feature branch, the ref is:
-
-```yaml
-uses: xie480/MultiSourceSnake@yilena/gitcode-yearly-snake
-```
-
-After you publish a stable `v1` tag, switch the `uses` line to `xie480/MultiSourceSnake@v1` (or use your own fork owner if the action is forked again).
+The example follows `xie480/MultiSourceSnake@main`. To keep the Action fixed to a reviewed version, replace `main` with a full commit SHA.
 
 ### Display it in the profile README
 
@@ -159,7 +157,7 @@ yarn type
 yarn build:action
 ```
 
-The Docker Action is built from this fork’s `Dockerfile`; publish a version tag such as `v1` before referencing it from a profile workflow.
+The Docker Action is built from this fork’s `Dockerfile` at the selected revision.
 
 ## Acknowledgements
 

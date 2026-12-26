@@ -2,6 +2,12 @@ name: Verify Crystal Matrix
 
 on:
   workflow_dispatch:
+    inputs:
+      window_days:
+        description: "Recent UTC days to display (1–366)"
+        type: number
+        required: true
+        default: 365
 
 permissions:
   contents: read
@@ -22,7 +28,7 @@ jobs:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           GITCODE_USER: ${{ vars.GITCODE_USER }}
           GITCODE_TOKEN: ${{ secrets.GITCODE_TOKEN }}
-          WINDOW_DAYS: "365"
+          WINDOW_DAYS: ${{ inputs.window_days }}
           outputs: |
             /github/workspace/dist/crystal.gif?theme=crystal-matrix
             /github/workspace/dist/classic.svg
