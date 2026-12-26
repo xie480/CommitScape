@@ -4,6 +4,7 @@ import type { Point } from "@snk/types/point";
 import { encode, WIDTH } from "./gif";
 import { floor, palette, project, tile } from "./material";
 import { burst, glow, segment, title } from "./light";
+import { formatCommitProgress } from "../progress";
 
 const TRAIL = 42;
 const WEEK = 7;
@@ -23,10 +24,8 @@ export function* renderFrames(
   const columns = Math.max(0, ...cells.map((c) => c.x)) + 1;
   const peak = Math.max(1, ...cells.map((c) => c.count));
   const background = floor();
-  title(
-    background,
-    cells.reduce((sum, c) => sum + c.count, 0)
-  );
+  const total = cells.reduce((sum, c) => sum + c.count, 0);
+  let eaten = 0;
   const board = [...cells]
     .sort((a, b) => a.y - b.y)
     .map((c) => {
@@ -45,6 +44,7 @@ export function* renderFrames(
   /** 仅吃格或恢复时合成缓存贴图，后排先画，前排遮挡后排。 */
   function rebuild() {
     terrain.set(background);
+    title(terrain, formatCommitProgress(cells.length, total, eaten));
     for (const { active, point, crystal, c } of board) {
       if (active && c.y >= 4)
         glow(
@@ -85,13 +85,17 @@ export function* renderFrames(
         ? lookup.get(head.x * WEEK + head.y)
         : undefined;
     if (i < returnStart && hit?.active) {
+      // 首次命中才累加当天的提交数，折返经过同一格不重复计数。
+      eaten += hit.c.count;
       hit.active = false;
       sparks.push({ point: hit.point, dir, step: i });
       rebuild();
     }
     if (i >= returnStart) {
+      // 返程保留完成值，回到起点才归零，保持首尾一致。
+      if (i === chain.length - 1) eaten = 0;
       const progress = (i - returnStart + 1) / (chain.length - returnStart);
-      let changed = false;
+      let changed = i === chain.length - 1;
       for (const t of board) {
         if (!t.active && t.c.count && t.c.x < columns * progress) {
           t.active = true;

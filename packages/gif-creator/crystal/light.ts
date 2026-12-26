@@ -136,7 +136,15 @@ const strokes: Record<string, string> = {
   "7": "004016",
   "8": "103041423313020110 1304051636454433",
   "9": "43130201103041453616",
-  ",": "252617",
+  ":": "2121 2525",
+  "|": "2026",
+  "/": "0640",
+  L: "000646",
+  A: "060110304146 0343",
+  D: "06003041453606",
+  Y: "002340 2326",
+  E: "40000646 0333",
+  N: "06004640",
   C: "4130100105163645",
   O: "103041453616050110",
   M: "0600234046",
@@ -145,28 +153,38 @@ const strokes: Record<string, string> = {
   S: "4030100102133344451605",
 };
 
-/** 将真实合计写到左上角，以线段距离做抗锯齿。 */
-export function title(pixels: Uint8Array, total: number) {
+/** 将每日窗口与进度写入晶体上方的留白，长数字按可用宽度收缩。 */
+export function title(pixels: Uint8Array, progress: string) {
   let left = 40;
-  for (const char of total.toLocaleString("en-US") + " COMMITS") {
+  const advance = Math.min(
+    16,
+    Math.floor((WIDTH - left * 2) / progress.length)
+  );
+  const scale = advance / 6;
+  for (const char of progress.toUpperCase()) {
     if (char !== " ") {
       for (const path of strokes[char].split(" ")) {
         for (let i = 2; i < path.length; i += 2) {
-          const x0 = Number(path[i - 2]) * 3.15;
-          const y0 = Number(path[i - 1]) * 3.15;
-          const dx = Number(path[i]) * 3.15 - x0;
-          const dy = Number(path[i + 1]) * 3.15 - y0;
+          const x0 = Number(path[i - 2]) * scale;
+          const y0 = Number(path[i - 1]) * scale;
+          const dx = Number(path[i]) * scale - x0;
+          const dy = Number(path[i + 1]) * scale - y0;
+          // 冒号的两个点是零长度笔画。
+          const lengthSquared = dx * dx + dy * dy;
           for (let y = -2; y <= 24; y++) {
             for (let x = -2; x <= 15; x++) {
-              const t = Math.max(
-                0,
-                Math.min(
-                  1,
-                  ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)
-                )
-              );
+              const t =
+                lengthSquared === 0
+                  ? 0
+                  : Math.max(
+                      0,
+                      Math.min(
+                        1,
+                        ((x - x0) * dx + (y - y0) * dy) / lengthSquared
+                      )
+                    );
               const dist = Math.hypot(x - x0 - t * dx, y - y0 - t * dy);
-              const index = (37 + y) * WIDTH + left + x;
+              const index = (19 + y) * WIDTH + left + x;
               if (dist < 2)
                 pixels[index] = Math.max(pixels[index], slate(2 - dist));
             }
@@ -174,6 +192,6 @@ export function title(pixels: Uint8Array, total: number) {
         }
       }
     }
-    left += 20;
+    left += advance;
   }
 }

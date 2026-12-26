@@ -5,6 +5,8 @@ import { getHeadX, getHeadY } from "@snk/types/snake";
 import { createContributionWindow } from "@snk/types/contribution";
 import { createCrystalGif, renderFrames } from "@snk/gif-creator/crystal";
 import { palette, project, tile } from "@snk/gif-creator/crystal/material";
+import { title } from "@snk/gif-creator/crystal/light";
+import { WIDTH } from "@snk/gif-creator/crystal/gif";
 import { parseEntry } from "../outputsOptions";
 import { mergeDailyCommitCounts, totalCommitCount } from "../contributions";
 import { userContributionToGrid } from "../userContributionToGrid";
@@ -79,6 +81,20 @@ it("restores the identical first frame after eating and returning", () => {
   expect(route[route.length - 1]).toEqual(snake4);
   const frames = Array.from(renderFrames(cells, route, start));
   const first = Buffer.from(frames[0]);
+  // 只比较标题亮笔画，排除地面纹理和蛇身光照。
+  const header = (frame: Uint8Array) =>
+    Buffer.from(
+      frame
+        .subarray(0, WIDTH * 38)
+        .map((index) => Number(palette[index * 3] > 180))
+    );
+  const expected = new Uint8Array(WIDTH * 38);
+  title(expected, "Last 7 days: 9 commits | Eaten: 0/9");
+  expect(header(first).equals(header(expected))).toBe(true);
+  expected.fill(0);
+  title(expected, "Last 7 days: 9 commits | Eaten: 9/9");
+  expect(header(frames[start - 1]).equals(header(expected))).toBe(true);
+  expect(header(frames[frames.length - 2]).equals(header(expected))).toBe(true);
   expect(first.includes(0)).toBe(false);
   expect(first.equals(frames[start - 1])).toBe(false);
   expect(first.equals(frames[frames.length - 1])).toBe(true);
