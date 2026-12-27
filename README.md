@@ -1,4 +1,4 @@
-<img src="assets/logo.svg" width="88" height="88" alt="CommitScape">
+<img src="https://raw.githubusercontent.com/xie480/CommitScape/main/assets/logo.svg" width="88" height="88" alt="CommitScape">
 
 # CommitScape
 
