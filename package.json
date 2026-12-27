@@ -1,9 +1,9 @@
 {
-  "name": "multi-source-snake",
+  "name": "commitscape",
   "description": "Generates a snake game from GitHub, Gitee, and GitCode commits",
   "version": "1.0.0",
   "private": true,
-  "repository": "github:Zqzqsb/MultiSourceSnake",
+  "repository": "github:xie480/CommitScape",
   "devDependencies": {
     "@sucrase/jest-plugin": "3.0.0",
     "@types/jest": "29.5.5",

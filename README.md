@@ -1,4 +1,4 @@
-# Multi-Source Git Contribution Snake
+# CommitScape
 
 Generate a snake animation from GitHub, Gitee, and GitCode commits over a rolling UTC window (365 days by default). Both GIF themes show the window length, total commits and how many commits the snake has eaten.
 
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Generate the last 365 days
-        uses: xie480/MultiSourceSnake@main
+        uses: xie480/CommitScape@main
         with:
           GITHUB_USER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -59,7 +59,7 @@ jobs:
 
 The manual [Verify Crystal Matrix workflow](.github/workflows/crystal-matrix.yml) accepts a window of 1–366 days and checks the local Docker Action's GIF and classic SVG on Ubuntu. It has read-only repository permissions and does not publish files.
 
-To use the crystal theme with the scheduled workflow above, replace its `outputs` block with the following. Keep the same file path in the commit step and profile README. Use a fork revision containing this renderer in the workflow's `uses` line.
+To use the crystal theme with the scheduled workflow above, replace its `outputs` block with the following. Keep the same file path in the commit step and profile README.
 
 ```yaml
 outputs: |
@@ -72,7 +72,7 @@ The 1254 × 413 animation counts each day's commits on the first visit. The eate
 
 ### Configure repository secrets and variables
 
-Configure these values in the **profile repository that contains the workflow**, not in the `MultiSourceSnake` action repository. For example, the profile repository for `https://github.com/xie480` is `xie480/xie480`.
+Configure these values in the **profile repository that contains the workflow**, not in the `CommitScape` action repository. For example, the profile repository for `https://github.com/xie480` is `xie480/xie480`.
 
 GitHub’s current repository settings path is:
 
@@ -111,7 +111,7 @@ In the profile repository, create `.github/workflows/contribution-snake.yml` fro
 
 For a first run, open the repository’s **Actions** tab, select **Update multi-source contribution snake**, choose **Run workflow**, and start it on the branch containing the workflow file. The workflow has `workflow_dispatch` enabled for this manual run and `schedule` enabled for its daily refresh. On success, the action writes `dist/multisource-snake.gif` and the final step commits it to the profile repository.
 
-The example follows `xie480/MultiSourceSnake@main`. To keep the Action fixed to a reviewed version, replace `main` with a full commit SHA.
+The example follows `xie480/CommitScape@main`. To keep the Action fixed to a reviewed version, replace `main` with a full commit SHA.
 
 ### Display it in the profile README
 
@@ -157,8 +157,8 @@ yarn type
 yarn build:action
 ```
 
-The Docker Action is built from this fork’s `Dockerfile` at the selected revision.
+The Docker Action is built from this repository’s `Dockerfile` at the selected revision.
 
 ## Acknowledgements
 
-Thanks to [Platane/snk](https://github.com/Platane/snk) for the original snake animation concept and implementation.
+CommitScape evolved from [Zqzqsb/MultiSourceSnake](https://github.com/Zqzqsb/MultiSourceSnake). Thanks to [Platane/snk](https://github.com/Platane/snk) for the original snake animation concept and implementation.

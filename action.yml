@@ -1,6 +1,6 @@
-name: "generate-multi-source-snake-animation"
+name: "CommitScape"
 description: "Generate a multi-source GitHub, Gitee, and GitCode commit snake"
-author: "ZQ"
+author: "xie480 and contributors"
 
 runs:
   using: docker
