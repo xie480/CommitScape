@@ -1,6 +1,10 @@
 name: "CommitScape"
-description: "Generate a multi-source GitHub, Gitee, and GitCode commit snake"
+description: "Turn GitHub, Gitee and GitCode commits into animated SVG or GIF snakes for your profile README"
 author: "xie480 and contributors"
+
+branding:
+  icon: 'layers'
+  color: 'purple'
 
 runs:
   using: docker
@@ -40,7 +44,7 @@ inputs:
       - theme:        classic (default) or crystal-matrix (GIF only, fixed materials)
       - palette:      A preset of color, one of [github, github-dark, github-light]
       - color_snake:  Color of the snake
-      - color_dots:   Coma separated list of dots color. 
+      - color_dots:   Comma-separated list of dot colors.
                       The first one is 0 contribution, then it goes from the low contribution to the highest.
                       Exactly 5 colors are expected.
       example:

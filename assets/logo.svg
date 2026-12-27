@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">CommitScape</title>
+  <defs>
+    <linearGradient id="trail" x1="0" y1="1" x2=".6" y2="0">
+      <stop stop-color="#885aff"/>
+      <stop offset=".54" stop-color="#7c9fff"/>
+      <stop offset="1" stop-color="#64f1df"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#16132e"/>
+  <path d="M91 93 69 105Q64 108 59 105L30 89Q25 86 25 80V48Q25 42 30 39L59 23Q64 20 69 23L93 36"
+        fill="none" stroke="url(#trail)" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="93" cy="36" r="12" fill="#64f1df"/>
+  <circle cx="97" cy="34" r="3.5" fill="#16132e"/>
+  <path d="m54 62 19-11 19 11-19 11z" fill="#e1d8ff"/>
+  <path d="m54 62 19 11v18L54 80z" fill="#ac88ff"/>
+  <path d="m92 62-19 11v18l19-11z" fill="#7654ed"/>
+</svg>
