@@ -1,10 +1,20 @@
+<img src="assets/logo.svg" width="88" height="88" alt="CommitScape">
+
 # CommitScape
 
+English · [简体中文](README.zh-CN.md)
+
 Generate a snake animation from GitHub, Gitee, and GitCode commits over a rolling UTC window (365 days by default). Both GIF themes show the window length, total commits and how many commits the snake has eaten.
+
+## Crystal Matrix · GIF
 
 ![Crystal Matrix animation showing 356 days of GitHub commits for xie480](assets/crystal-matrix.gif)
 
 This preview uses 356 days of GitHub data from xie480. Set `WINDOW_DAYS: "356"` and append `?theme=crystal-matrix` to your GIF path for the same layout.
+
+## Classic · SVG and GIF
+
+![Classic contribution snake on a weekly grid](assets/classic.gif)
 
 The action creates static files, so it works in a GitHub Profile README without a hosted image service. Schedule the workflow to refresh the image and commit it to your profile repository.
 
@@ -30,7 +40,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Generate the last 365 days
-        uses: xie480/CommitScape@main
+        uses: xie480/CommitScape@v1.0.0
         with:
           GITHUB_USER: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -111,7 +121,7 @@ In the profile repository, create `.github/workflows/contribution-snake.yml` fro
 
 For a first run, open the repository’s **Actions** tab, select **Update multi-source contribution snake**, choose **Run workflow**, and start it on the branch containing the workflow file. The workflow has `workflow_dispatch` enabled for this manual run and `schedule` enabled for its daily refresh. On success, the action writes `dist/multisource-snake.gif` and the final step commits it to the profile repository.
 
-The example follows `xie480/CommitScape@main`. To keep the Action fixed to a reviewed version, replace `main` with a full commit SHA.
+The example follows `xie480/CommitScape@v1.0.0`. To keep the Action fixed to a reviewed version, replace `v1.0.0` with a full commit SHA.
 
 ### Display it in the profile README
 
