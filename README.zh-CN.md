@@ -2,7 +2,7 @@
 
 # CommitScape
 
-[English](README.md) · 简体中文
+[English](README.en.md) · 简体中文 · [完整版](README.md)
 
 CommitScape 将 GitHub、Gitee 和 GitCode 的每日提交汇总到一张日历上。蛇经过格子时会吃掉当天的提交，GIF 上的计数器同步更新。图片由 GitHub Actions 生成并保存到个人主页仓库，无需部署服务。
 
