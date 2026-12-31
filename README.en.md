@@ -1,8 +1,10 @@
-<img src="https://raw.githubusercontent.com/xie480/CommitScape/main/assets/logo.svg" width="88" height="88" alt="CommitScape">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/xie480/CommitScape/main/assets/logo.svg" width="88" height="88" alt="CommitScape">
+</p>
 
-# CommitScape
+<h1 align="center">CommitScape</h1>
 
-English · [简体中文](README.md)
+<p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>
 
 Generate a snake animation from GitHub, Gitee, and GitCode commits over a rolling UTC window (365 days by default). Both GIF themes show the window length, total commits and how many commits the snake has eaten.
 

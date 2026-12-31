@@ -1,8 +1,10 @@
-<img src="https://raw.githubusercontent.com/xie480/CommitScape/main/assets/logo.svg" width="88" height="88" alt="CommitScape">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/xie480/CommitScape/main/assets/logo.svg" width="88" height="88" alt="CommitScape">
+</p>
 
-# CommitScape
+<h1 align="center">CommitScape</h1>
 
-简体中文 · [English](README.en.md)
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 
 将 GitHub、Gitee 和 GitCode 的提交记录生成滚动 UTC 时间窗口内的贪吃蛇动画（默认 365 天）。两种 GIF 主题都显示统计窗口长度、累计提交数及蛇已经吃掉的提交数。
 
